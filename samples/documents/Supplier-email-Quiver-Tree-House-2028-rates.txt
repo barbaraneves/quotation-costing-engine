@@ -1,0 +1,21 @@
+From: Front Office <frontoffice@quivertreehouse.example>
+To: Contracting <contracting@dunefield.example>
+Date: Sat, 15 Jan 2028 09:12:40 +0200
+Subject: New room rates from 1 March 2028
+
+Dear Contracting team,
+
+Fictional example for the Quotation Costing Engine.
+
+After the owners' annual review, our room rates change for all arrivals from 1 March 2028. Please use these in place of the figures on your 2028 sheet:
+
+  Garden Room, bed and breakfast        USD 205.00 per room per night
+  Courtyard Suite, bed and breakfast    USD 265.00 per room per night
+
+These replace any earlier 2028 figures you hold for us. Our booking and cancellation terms stay as they are.
+
+With thanks,
+
+Anele Shikongo
+Front Office Manager
+The Quiver Tree House, Windhoek

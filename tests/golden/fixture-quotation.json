@@ -1,0 +1,179 @@
+{
+  "quotation_ref": "TEST-001",
+  "currency": "USD",
+  "travellers": 5,
+  "lines": [
+    {
+      "id": "L01",
+      "date": "2030-10-03",
+      "service": "Copperleaf Lodge - Woodland Chalet",
+      "quantity": 2,
+      "unit": "per chalet per night",
+      "unit_rate": {
+        "confidence": "ambiguous",
+        "why": "The pack's season bands both cover 2030-10-03, so the rate for that night is not settled.",
+        "source": "fixture.pdf - page 1, line 1",
+        "quote": "Woodland Chalet 390.00",
+        "options": [
+          {
+            "value": 390.0,
+            "why": "Early band (2030-06-01 to 2030-10-03)",
+            "source": "fixture.pdf - page 1, line 1"
+          },
+          {
+            "value": 570.0,
+            "why": "Late band (2030-10-03 to 2030-12-31)",
+            "source": "fixture.pdf - page 2, line 1"
+          }
+        ]
+      },
+      "line_total": {
+        "confidence": "ambiguous",
+        "why": "Between 960.00 and 1140.00 depending on which band applies.",
+        "options": [
+          {
+            "value": 960.0,
+            "why": "every ambiguous night at the lower season rate"
+          },
+          {
+            "value": 1140.0,
+            "why": "every ambiguous night at the higher season rate"
+          }
+        ]
+      },
+      "review": [
+        "R-001"
+      ]
+    },
+    {
+      "id": "L02",
+      "date": "2030-10-05",
+      "service": "Pebble Cove Lodge - 1 x Lagoon Villa Plus",
+      "unit_rate": {
+        "confidence": "unresolved",
+        "why": "No rate for this service appears in the pack. The service has to be re-quoted."
+      },
+      "line_total": {
+        "confidence": "unresolved",
+        "why": "No rate for this service appears in the pack. The service has to be re-quoted."
+      },
+      "review": [
+        "R-002"
+      ]
+    },
+    {
+      "id": "L03",
+      "date": "2030-10-05",
+      "service": "Fernbank Reserve - 2 x Canopy Suite",
+      "quantity": 15,
+      "unit": "per person sharing per night",
+      "unit_rate": {
+        "value": 570.0,
+        "confidence": "contracted",
+        "why": "Rate pack, rate table: Canopy Suite at 570.00 per person sharing per night.",
+        "source": "fixture.pdf - page 6, line 1",
+        "quote": "Canopy Suite 570.00"
+      },
+      "line_total": {
+        "value": 8550.0,
+        "confidence": "derived",
+        "why": "5 travellers x 3 nights, the rate being per person, at 570.00 per person sharing per night."
+      }
+    },
+    {
+      "id": "L04",
+      "date": "2030-10-03",
+      "service": "Cloudline Air - Flight: Cape Town to Johannesburg",
+      "unit_rate": {
+        "confidence": "unresolved",
+        "why": "Rate pack note air: Airfares are excluded; request each flight price at booking.",
+        "source": "fixture.pdf - page 10, line 1",
+        "quote": "Airfares are excluded; request each flight price at booking."
+      },
+      "line_total": {
+        "confidence": "unresolved",
+        "why": "Rate pack note air: Airfares are excluded; request each flight price at booking."
+      },
+      "review": [
+        "R-003"
+      ]
+    },
+    {
+      "id": "L05",
+      "date": "2030-10-03",
+      "service": "Orchard Court Hotel - 1 x Courtyard Suite",
+      "quantity": 2,
+      "unit": "per room per night",
+      "unit_rate": {
+        "value": 265.0,
+        "confidence": "superseded",
+        "why": "Rate pack note priority: Written correspondence takes precedence when supplier rates supersede an entry in this rate pack. The email of 2029-11-08 restates this rate for all 2030 arrivals.",
+        "source": "fixture.pdf - page 17, line 1",
+        "quote": "Courtyard Suite (B&B) USD 265.00 per room per night"
+      },
+      "line_total": {
+        "value": 530.0,
+        "confidence": "superseded",
+        "why": "1 unit(s) x 2 nights, the rate covering the whole unit, at 265.00 per room per night."
+      },
+      "review": [
+        "R-004"
+      ]
+    }
+  ],
+  "needs_review": [
+    {
+      "id": "R-002",
+      "severity": "blocking",
+      "lines": [
+        "L02"
+      ],
+      "supplier": "Pebble Cove Lodge",
+      "field": "unit_rate",
+      "issue": "'1 x Lagoon Villa Plus' has no matching rate in the pack. What the pack does hold for this supplier is: Lagoon Villa at 430.00 per villa per night; Panoramic Villa at 670.00 per villa per night; Three Bedroom Villa at 1,280.00 per villa per night. The pack's conditions require a service with no rate to be re-quoted before the quotation is issued. Pricing it from a similarly named rate would be a guess, and the difference between the candidates is real money.",
+      "resolution": "Ask the supplier which of these the booking is, or to quote the item for the travel date."
+    },
+    {
+      "id": "R-003",
+      "severity": "blocking",
+      "lines": [
+        "L04"
+      ],
+      "supplier": "Cloudline Air",
+      "field": "unit_rate",
+      "issue": "A current airfare is needed for this booking. Rate pack note air: Airfares are excluded; request each flight price at booking.",
+      "resolution": "Get a live fare from the airline or consolidator for this sector and the travel date, then re-cost."
+    },
+    {
+      "id": "R-001",
+      "severity": "material",
+      "lines": [
+        "L01"
+      ],
+      "supplier": "Copperleaf Lodge",
+      "field": "unit_rate",
+      "issue": "The pack's season bands overlap: one ends and the next begins on the same date, and 2030-10-03 falls on that boundary. The pack does not say which band applies to that night of the stay.",
+      "resolution": "Ask the property which season band applies to the night on the boundary date, and have the pack reissued with bands that do not share an endpoint.",
+      "exposure": 180.0
+    },
+    {
+      "id": "R-004",
+      "severity": "material",
+      "lines": [
+        "L05"
+      ],
+      "supplier": "Orchard Court Hotel",
+      "field": "unit_rate",
+      "issue": "The pack was compiled on 2029-11-10 and still shows the older rate, although the email restating it is dated 2029-11-08, before that. The pack's own conditions say correspondence wins, so the email rate is used, but the pack having been compiled afterwards and not carrying the change means one of the two documents is out of step.",
+      "resolution": "Confirm with the supplier that the emailed rates stand, and have the rate pack reissued so the two agree.",
+      "exposure": 50.0
+    }
+  ],
+  "totals": {
+    "resolved": 8550.0,
+    "low": 10040.0,
+    "high": 10220.0,
+    "unpriced_lines": 2,
+    "statement": "Not a sendable total. 3 of 5 lines priced, 2 could not be priced at all, and 1 depends on a question nobody has answered yet. The range covers only priced lines and brackets only explicit ambiguities. It excludes unpriced lines and does not predict how reviewed point estimates may change, so it is not a bound on the eventual total."
+  }
+}

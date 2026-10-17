@@ -1,0 +1,67 @@
+DUNEFIELD JOURNEYS
+SUPPLIER TARIFF SHEET 2028
+
+Fictional example for the Quotation Costing Engine. Not a real price list.
+
+Sheet reference: DFJ-TARIFF-2028-A
+Prepared: 20 Nov 2027
+All amounts are in US dollars.
+
+
+HOW TO READ THIS SHEET
+
+G1. Where a supplier's written correspondence states a different rate from this sheet, the correspondence takes precedence until the sheet is reissued.
+G2. A booked service with no corresponding rate on this sheet must be re-quoted by the supplier before any quotation is sent.
+G3. Airfares, scheduled or light aircraft, are not on this sheet. They are priced live at the time of booking.
+G4. Rows marked * carry a 2027 tariff forward because the operator has not published 2028 rates. Reconfirm these with the operator before quoting.
+
+
+A. WINDHOEK
+
+A1. The Quiver Tree House, bed and breakfast
+    Room                Rate      Unit                        Validity
+    Garden Room         185.00    per room per night          01 Jan 28 - 31 Dec 28
+    Courtyard Suite     240.00    per room per night          01 Jan 28 - 31 Dec 28
+
+A2. Arrivals and airport transfers, Windhoek
+    Service                                            Rate      Unit                        Validity
+    Arrival assistance, Hosea Kutako Airport (WDH)     30.00     per person per movement     01 Jan 28 - 31 Dec 28
+    Airport transfer WDH, Windhoek city hotels         95.00     per vehicle one way         01 Jan 28 - 31 Dec 28
+
+
+B. ETOSHA
+
+B1. Salt Pan Ridge Lodge, dinner, bed and breakfast
+    Room                Mid season                 Peak season                Unit
+                        01 May 28 - 14 Sep 28      14 Sep 28 - 31 Oct 28
+    Ridge Chalet        410.00                     535.00                     per chalet per night
+    Waterhole Chalet    465.00                     610.00                     per chalet per night
+    Etosha conservation levy: 25.00 per person per night, compulsory for every guest and settled with the lodge account.
+
+B2. Road transfers, Kalahari Road Transfers
+    Route                                          Rate      Unit                        Validity
+    Road transfer, WDH airport to Etosha lodges    640.00    per vehicle one way         01 Jan 28 - 31 Dec 28
+    B2.1 Luggage trailer: 55.00 per vehicle per transfer. Needed when the party is 5 pax and above, or when the luggage will not fit in the vehicle.
+
+
+C. OKAVANGO DELTA
+
+C1. Reedbuck Island Camp, fully inclusive
+    Room                Rate        Unit                              Validity
+    Tented Suite        1,150.00    per person sharing per night      01 Jan 28 - 31 Dec 28
+    Family Tent         1,020.00    per person sharing per night      01 Jan 28 - 31 Dec 28
+    C1.1 The boat transfer between Reedbuck airstrip and the camp is complimentary for guests who stay two nights or more.
+
+
+D. LIVINGSTONE
+
+D1. Spray Line River Hotel, bed and breakfast
+    Room                  Rate      Unit                        Validity
+    River Room            290.00    per room per night          01 Jan 28 - 31 Dec 28
+    Garden Family Room    355.00    per room per night          01 Jan 28 - 31 Dec 28
+
+D2. Livingstone services, Gorge Edge Tours
+    Service                                    Rate      Unit                        Validity
+    Airport transfer LVI, Livingstone hotels   70.00     per vehicle one way         01 Jan 28 - 31 Dec 28
+    Guided tour of the Falls, Zambian side     65.00     per person                  01 Jan 28 - 31 Dec 28
+    Zambezi sunset cruise *                    85.00     per person                  01 Jan 27 - 31 Dec 27

@@ -1,0 +1,773 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Quotation Costing Engine",
+    "summary": "Join booked services with supplier rates without hiding uncertainty.",
+    "description": "Upload an operational quotation, supplier rate pack and supplier correspondence **unlabelled and in any order**. The service identifies each document, extracts typed records, matches every booked service to a defensible rate and returns an auditable costed quotation.\n\nDocument-read unit rates carry confidence, reasoning and source provenance. Calculated totals state their formula. Ambiguous or unsupported values remain visible in needs_review instead of being silently guessed.\n\nThe model transcribes messy documents. Matching, written-rule application, arithmetic, confidence and validation are deterministic.",
+    "version": "0.1.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8000",
+      "description": "Local Development"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Check Health",
+        "description": "Confirm the service is up before uploading several megabytes of PDF.",
+        "operationId": "checkHealth",
+        "responses": {
+          "200": {
+            "description": "The service is available.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/classify": {
+      "post": {
+        "tags": [
+          "Documents"
+        ],
+        "summary": "Classify Documents",
+        "description": "Identify each document and report the evidence behind the decision.\n\nThis is the pipeline's first stage on its own, and the quickest way to see\nwhere the model is and is not used. A confidence below 0.70 sends a document\nto the model; above it, no model call is made at all.\n\nArgs:\n    files: The documents, in any order and with any names.\n\nReturns:\n    One verdict per document, with its type, a confidence score, the signals\n    that fired, and whether the model was needed.",
+        "operationId": "classifyDocuments",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_classifyDocuments"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Each document with its type, confidence and classification evidence.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClassifyResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cost-quotation": {
+      "post": {
+        "tags": [
+          "Documents"
+        ],
+        "summary": "Cost Quotation",
+        "description": "Run the whole pipeline: classify, extract, cost, then check the result.\n\nExtraction sends the classified documents in one batch. Classification fallback\nand extraction retries may make additional model calls. Runtime depends on the\ninputs and deployment. Extraction records are cached by document text and prompt;\nclassification is still evaluated on each request.\n\nArgs:\n    files: The operational quotation, the rate pack and any correspondence.\n\nReturns:\n    The costed quotation, what each input was found to be, and the validation\n    report. A `validation.ok` of false means the output should not be trusted.",
+        "operationId": "costQuotation",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_costQuotation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The document classifications, validation report and costed quotation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CostResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Body_classifyDocuments": {
+        "properties": {
+          "files": {
+            "items": {
+              "type": "string",
+              "format": "binary"
+            },
+            "type": "array",
+            "title": "Files"
+          }
+        },
+        "type": "object",
+        "required": [
+          "files"
+        ],
+        "title": "Body_classifyDocuments"
+      },
+      "Body_costQuotation": {
+        "properties": {
+          "files": {
+            "items": {
+              "type": "string",
+              "format": "binary"
+            },
+            "type": "array",
+            "title": "Files"
+          }
+        },
+        "type": "object",
+        "required": [
+          "files"
+        ],
+        "title": "Body_costQuotation"
+      },
+      "Classification": {
+        "properties": {
+          "filename": {
+            "type": "string",
+            "title": "Filename"
+          },
+          "type": {
+            "$ref": "#/components/schemas/DocumentType"
+          },
+          "confidence": {
+            "type": "number",
+            "title": "Confidence",
+            "description": "0 to 1. Below the threshold the model is asked."
+          },
+          "signals": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Signals",
+            "description": "Evidence behind the decision, strongest first."
+          },
+          "used_llm": {
+            "type": "boolean",
+            "title": "Used Llm",
+            "description": "Whether the model was needed.",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "filename",
+          "type",
+          "confidence"
+        ],
+        "title": "Classification",
+        "description": "What a document is, how sure we are, and on what evidence."
+      },
+      "ClassifyResponse": {
+        "properties": {
+          "documents": {
+            "items": {
+              "$ref": "#/components/schemas/Classification"
+            },
+            "type": "array",
+            "title": "Documents",
+            "description": "One verdict per uploaded file."
+          }
+        },
+        "type": "object",
+        "required": [
+          "documents"
+        ],
+        "title": "ClassifyResponse",
+        "description": "What POST /classify returns."
+      },
+      "Confidence": {
+        "type": "string",
+        "enum": [
+          "contracted",
+          "superseded",
+          "derived",
+          "assumed",
+          "expired",
+          "ambiguous",
+          "unresolved"
+        ],
+        "title": "Confidence",
+        "description": "How a figure was arrived at. Ordered strongest to weakest."
+      },
+      "CostResponse": {
+        "properties": {
+          "classifications": {
+            "items": {
+              "$ref": "#/components/schemas/Classification"
+            },
+            "type": "array",
+            "title": "Classifications",
+            "description": "What each uploaded file was found to be."
+          },
+          "validation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ValidationReport"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "quotation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CostedQuotation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "classifications"
+        ],
+        "title": "CostResponse",
+        "description": "What POST /cost-quotation returns."
+      },
+      "CostedLine": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "Stable line reference, e.g. 'L03'."
+          },
+          "date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date",
+            "description": "Service date, ISO 8601."
+          },
+          "service": {
+            "type": "string",
+            "title": "Service",
+            "description": "Supplier and service as booked."
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quantity",
+            "description": "How many units are charged."
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit",
+            "description": "What one unit is, from the rate source."
+          },
+          "unit_rate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Figure"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "line_total": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Figure"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "review": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review",
+            "description": "Ids of needs_review items this line raised."
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "service"
+        ],
+        "title": "CostedLine",
+        "description": "One service from the operational quotation, priced.\n\n`quantity` and `unit` are what pricing was actually done on, which is not\nalways what the quotation printed. A suite quoted per person sharing is\nmultiplied by travellers, not by rooms."
+      },
+      "CostedQuotation": {
+        "properties": {
+          "quotation_ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quotation Ref"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency",
+            "description": "Currency of every figure in the file.",
+            "default": "USD"
+          },
+          "travellers": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Travellers"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/CostedLine"
+            },
+            "type": "array",
+            "title": "Lines"
+          },
+          "needs_review": {
+            "items": {
+              "$ref": "#/components/schemas/NeedsReviewItem"
+            },
+            "type": "array",
+            "title": "Needs Review"
+          },
+          "totals": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Totals"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "title": "CostedQuotation",
+        "description": "The complete output document."
+      },
+      "DocumentType": {
+        "type": "string",
+        "enum": [
+          "operational_quotation",
+          "rate_pack",
+          "correspondence",
+          "unknown"
+        ],
+        "title": "DocumentType",
+        "description": "What kind of document an input file turned out to be."
+      },
+      "Figure": {
+        "properties": {
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value",
+            "description": "The amount. Null when unresolved."
+          },
+          "confidence": {
+            "$ref": "#/components/schemas/Confidence"
+          },
+          "why": {
+            "type": "string",
+            "title": "Why",
+            "description": "Why this value, and why this confidence."
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source",
+            "description": "Document and where in it, e.g. 'pack.pdf - page 2, line 14'."
+          },
+          "quote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quote",
+            "description": "Text copied from the source, checked against the raw document."
+          },
+          "options": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Option"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Options",
+            "description": "Set only when confidence is 'ambiguous'."
+          }
+        },
+        "type": "object",
+        "required": [
+          "confidence",
+          "why"
+        ],
+        "title": "Figure",
+        "description": "A commercial number with its provenance and its confidence."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "'ok' when the service is running."
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "HealthResponse",
+        "description": "What GET /health returns."
+      },
+      "NeedsReviewItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "Stable reference, e.g. 'R-002'."
+          },
+          "severity": {
+            "type": "string",
+            "title": "Severity",
+            "description": "'blocking', 'material' or 'advisory'."
+          },
+          "lines": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Lines",
+            "description": "Costed line ids this affects."
+          },
+          "supplier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supplier",
+            "description": "Who has to be asked."
+          },
+          "field": {
+            "type": "string",
+            "title": "Field",
+            "description": "Which field is in doubt, e.g. 'unit_rate'."
+          },
+          "issue": {
+            "type": "string",
+            "title": "Issue",
+            "description": "What is wrong, and why it cannot be settled here."
+          },
+          "resolution": {
+            "type": "string",
+            "title": "Resolution",
+            "description": "What a human should do about it."
+          },
+          "exposure": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exposure",
+            "description": "Money at stake between the readings."
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "severity",
+          "lines",
+          "field",
+          "issue",
+          "resolution"
+        ],
+        "title": "NeedsReviewItem",
+        "description": "Something a human has to resolve before this quotation could be sent.\n\n`supplier` and `field` are separate keys because the next thing a system like\nthis does is act on the item: write to the supplier, read the reply, update\nthe field. Prose cannot be routed."
+      },
+      "Option": {
+        "properties": {
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          },
+          "why": {
+            "type": "string",
+            "title": "Why",
+            "description": "Which reading of the documents gives this value."
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source",
+            "description": "Document and location."
+          }
+        },
+        "type": "object",
+        "required": [
+          "why"
+        ],
+        "title": "Option",
+        "description": "One reading the documents allow, on an ambiguous figure.\n\nThe readings are listed rather than one being picked, because picking one and\npresenting it as settled is the failure this project exists to avoid."
+      },
+      "Totals": {
+        "properties": {
+          "resolved": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolved",
+            "description": "Sum of lines that priced with no doubt."
+          },
+          "low": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Low",
+            "description": "Total if every ambiguity resolves cheapest."
+          },
+          "high": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "High",
+            "description": "Total if every ambiguity resolves dearest."
+          },
+          "unpriced_lines": {
+            "type": "integer",
+            "title": "Unpriced Lines",
+            "description": "Lines carrying no rate at all."
+          },
+          "statement": {
+            "type": "string",
+            "title": "Statement",
+            "description": "Plain-English statement of what these totals are."
+          }
+        },
+        "type": "object",
+        "required": [
+          "unpriced_lines",
+          "statement"
+        ],
+        "title": "Totals",
+        "description": "The totals, stated honestly given what could be resolved.\n\nThere is deliberately no single headline number."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "ValidationReport": {
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "title": "Ok",
+            "description": "False means the output should not be trusted."
+          },
+          "errors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Errors",
+            "description": "Fatal: a fabricated amount, a dropped line, a figure with no provenance."
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings",
+            "description": "Non-fatal: an assembled citation, nights that do not add up."
+          }
+        },
+        "type": "object",
+        "required": [
+          "ok"
+        ],
+        "title": "ValidationReport",
+        "description": "The outcome of the checks in :mod:`src.validation`."
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "System",
+      "description": "Check whether the service is available."
+    },
+    {
+      "name": "Documents",
+      "description": "Classify source documents or run the complete costing pipeline."
+    }
+  ]
+}

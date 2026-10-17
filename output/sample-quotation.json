@@ -1,0 +1,421 @@
+{
+  "quotation_ref": "DFJ-2028-0914",
+  "currency": "USD",
+  "travellers": 4,
+  "lines": [
+    {
+      "id": "L01",
+      "date": "2028-09-10",
+      "service": "Arrival assistance at WDH",
+      "quantity": 4,
+      "unit": "per person per movement",
+      "unit_rate": {
+        "value": 30.0,
+        "confidence": "contracted",
+        "why": "Rate pack, A2. Arrivals and airport transfers, Windhoek: Arrival assistance, Hosea Kutako Airport (WDH) at 30.00 per person per movement.",
+        "source": "Supplier-Tariff-Sheet-DFJ-2028-A.txt - line 28",
+        "quote": "Arrival assistance, Hosea Kutako Airport (WDH) 30.00 per person per movement 01 Jan 28 - 31 Dec 28"
+      },
+      "line_total": {
+        "value": 120.0,
+        "confidence": "contracted",
+        "why": "4 travellers, at 30.00 per person per movement."
+      }
+    },
+    {
+      "id": "L02",
+      "date": "2028-09-10",
+      "service": "Airport transfer WDH, private vehicle",
+      "quantity": 1,
+      "unit": "per vehicle one way",
+      "unit_rate": {
+        "value": 95.0,
+        "confidence": "contracted",
+        "why": "Rate pack, A2. Arrivals and airport transfers, Windhoek: Airport transfer WDH, Windhoek city hotels at 95.00 per vehicle one way.",
+        "source": "Supplier-Tariff-Sheet-DFJ-2028-A.txt - line 29",
+        "quote": "Airport transfer WDH, Windhoek city hotels 95.00 per vehicle one way 01 Jan 28 - 31 Dec 28"
+      },
+      "line_total": {
+        "value": 95.0,
+        "confidence": "contracted",
+        "why": "1 charge(s), the rate being for the whole group, at 95.00 per vehicle one way."
+      }
+    },
+    {
+      "id": "L03",
+      "date": "2028-09-10",
+      "service": "The Quiver Tree House - 2 x Garden Room on a Bed & Breakfast basis",
+      "quantity": 4,
+      "unit": "per room per night",
+      "unit_rate": {
+        "value": 205.0,
+        "confidence": "superseded",
+        "why": "Rate pack note G1: G1. Where a supplier's written correspondence states a different rate from this sheet, the correspondence takes precedence until the sheet is reissued. The email of 2028-01-15 restates this rate for all arrivals from 1 March 2028.",
+        "source": "Supplier-email-Quiver-Tree-House-2028-rates.txt - line 12",
+        "quote": "Garden Room, bed and breakfast USD 205.00 per room per night"
+      },
+      "line_total": {
+        "value": 820.0,
+        "confidence": "superseded",
+        "why": "2 unit(s) x 2 nights, the rate covering the whole unit, at 205.00 per room per night."
+      },
+      "review": [
+        "R-001"
+      ]
+    },
+    {
+      "id": "L04",
+      "date": "2028-09-12",
+      "service": "Road transfer WDH to Etosha lodges, private vehicle",
+      "quantity": 1,
+      "unit": "per vehicle one way",
+      "unit_rate": {
+        "value": 640.0,
+        "confidence": "assumed",
+        "why": "Rate pack, B2. Road transfers, Kalahari Road Transfers: Road transfer, WDH airport to Etosha lodges at 640.00 per vehicle one way. Applied on the assumption that the rate still holds, although the rate is for 'Road transfer, WDH airport to Etosha lodges' but the pick-up is The Quiver Tree House.",
+        "source": "Supplier-Tariff-Sheet-DFJ-2028-A.txt - line 43",
+        "quote": "Road transfer, WDH airport to Etosha lodges 640.00 per vehicle one way 01 Jan 28 - 31 Dec 28"
+      },
+      "line_total": {
+        "value": 640.0,
+        "confidence": "assumed",
+        "why": "1 charge(s), the rate being for the whole group, at 640.00 per vehicle one way."
+      },
+      "review": [
+        "R-002"
+      ]
+    },
+    {
+      "id": "L05",
+      "date": "2028-09-12",
+      "service": "Luggage trailer per vehicle",
+      "quantity": 1,
+      "unit": "per vehicle",
+      "unit_rate": {
+        "value": 55.0,
+        "confidence": "assumed",
+        "why": "Rate pack, note B2.1: B2.1 Luggage trailer: 55.00 per vehicle per transfer. Needed when the party is 5 pax and above, or when the luggage will not fit in the vehicle. at 55.00 per vehicle. The party has 4 travelers, below the stated threshold of 5 pax. Confirm whether this charge applies under the documented condition: B2.1 Luggage trailer: 55.00 per vehicle per transfer. Needed when the party is 5 pax and above, or when the luggage will not fit in the vehicle.",
+        "source": "Supplier-Tariff-Sheet-DFJ-2028-A.txt - line 44",
+        "quote": "B2.1 Luggage trailer: 55.00 per vehicle per transfer. Needed when the party is 5 pax and above, or when the luggage will not fit in the vehicle."
+      },
+      "line_total": {
+        "value": 55.0,
+        "confidence": "assumed",
+        "why": "1 charge(s), the rate being for the whole group, at 55.00 per vehicle."
+      },
+      "review": [
+        "R-003"
+      ]
+    },
+    {
+      "id": "L06",
+      "date": "2028-09-12",
+      "service": "Salt Pan Ridge Lodge - 2 x Ridge Chalet on a Dinner, Bed & Breakfast basis",
+      "quantity": 6,
+      "unit": "per chalet per night",
+      "unit_rate": {
+        "confidence": "ambiguous",
+        "why": "The pack's season bands both cover 2028-09-14, so the rate for that night is not settled.",
+        "source": "Supplier-Tariff-Sheet-DFJ-2028-A.txt - line 37",
+        "quote": "Ridge Chalet 410.00 535.00 per chalet per night",
+        "options": [
+          {
+            "value": 410.0,
+            "why": "Mid season (2028-05-01 to 2028-09-14)",
+            "source": "Supplier-Tariff-Sheet-DFJ-2028-A.txt - line 37"
+          },
+          {
+            "value": 535.0,
+            "why": "Peak season (2028-09-14 to 2028-10-31)",
+            "source": "Supplier-Tariff-Sheet-DFJ-2028-A.txt - line 37"
+          }
+        ]
+      },
+      "line_total": {
+        "confidence": "ambiguous",
+        "why": "Between 2460.00 and 2710.00 depending on which band applies.",
+        "options": [
+          {
+            "value": 2460.0,
+            "why": "every ambiguous night at the lower season rate"
+          },
+          {
+            "value": 2710.0,
+            "why": "every ambiguous night at the higher season rate"
+          }
+        ]
+      },
+      "review": [
+        "R-004"
+      ]
+    },
+    {
+      "id": "L07",
+      "date": "2028-09-12",
+      "service": "Salt Pan Ridge Lodge - Etosha conservation levy per person",
+      "quantity": 12,
+      "unit": "per person per night",
+      "unit_rate": {
+        "value": 25.0,
+        "confidence": "contracted",
+        "why": "Rate pack, B1. Salt Pan Ridge Lodge, dinner, bed and breakfast: Etosha conservation levy at 25.00 per person per night.",
+        "source": "Supplier-Tariff-Sheet-DFJ-2028-A.txt - line 39",
+        "quote": "Etosha conservation levy: 25.00 per person per night, compulsory for every guest and settled with the lodge account."
+      },
+      "line_total": {
+        "value": 300.0,
+        "confidence": "derived",
+        "why": "4 travellers x 3 nights, the rate being per person, at 25.00 per person per night."
+      }
+    },
+    {
+      "id": "L08",
+      "date": "2028-09-15",
+      "service": "Skylark Air Charters - Etosha airstrip to Maun (MUB), light aircraft",
+      "unit_rate": {
+        "confidence": "unresolved",
+        "why": "Rate pack note G3: G3. Airfares, scheduled or light aircraft, are not on this sheet. They are priced live at the time of booking.",
+        "source": "Supplier-Tariff-Sheet-DFJ-2028-A.txt - line 15",
+        "quote": "G3. Airfares, scheduled or light aircraft, are not on this sheet. They are priced live at the time of booking."
+      },
+      "line_total": {
+        "confidence": "unresolved",
+        "why": "Rate pack note G3: G3. Airfares, scheduled or light aircraft, are not on this sheet. They are priced live at the time of booking."
+      },
+      "review": [
+        "R-005"
+      ]
+    },
+    {
+      "id": "L09",
+      "date": "2028-09-15",
+      "service": "Complimentary boat transfer, Reedbuck airstrip to camp",
+      "quantity": 1,
+      "unit": "included",
+      "unit_rate": {
+        "value": 0.0,
+        "confidence": "derived",
+        "why": "Rate pack note C1.1: C1.1 The boat transfer between Reedbuck airstrip and the camp is complimentary for guests who stay two nights or more. The stay is 2 nights.",
+        "source": "Supplier-Tariff-Sheet-DFJ-2028-A.txt - line 53",
+        "quote": "C1.1 The boat transfer between Reedbuck airstrip and the camp is complimentary for guests who stay two nights or more."
+      },
+      "line_total": {
+        "value": 0.0,
+        "confidence": "derived",
+        "why": "No charge.",
+        "source": "Supplier-Tariff-Sheet-DFJ-2028-A.txt - line 53",
+        "quote": "C1.1 The boat transfer between Reedbuck airstrip and the camp is complimentary for guests who stay two nights or more."
+      }
+    },
+    {
+      "id": "L10",
+      "date": "2028-09-15",
+      "service": "Reedbuck Island Camp - 2 x Tented Suite on a Fully Inclusive basis",
+      "quantity": 8,
+      "unit": "per person sharing per night",
+      "unit_rate": {
+        "value": 1150.0,
+        "confidence": "contracted",
+        "why": "Rate pack, C1. Reedbuck Island Camp, fully inclusive: Tented Suite at 1,150.00 per person sharing per night.",
+        "source": "Supplier-Tariff-Sheet-DFJ-2028-A.txt - line 51",
+        "quote": "Tented Suite 1,150.00 per person sharing per night 01 Jan 28 - 31 Dec 28"
+      },
+      "line_total": {
+        "value": 9200.0,
+        "confidence": "derived",
+        "why": "4 travellers x 2 nights, the rate being per person, at 1150.00 per person sharing per night."
+      }
+    },
+    {
+      "id": "L11",
+      "date": "2028-09-17",
+      "service": "Maun (MUB) to Livingstone (LVI), scheduled",
+      "unit_rate": {
+        "confidence": "unresolved",
+        "why": "Rate pack note G3: G3. Airfares, scheduled or light aircraft, are not on this sheet. They are priced live at the time of booking.",
+        "source": "Supplier-Tariff-Sheet-DFJ-2028-A.txt - line 15",
+        "quote": "G3. Airfares, scheduled or light aircraft, are not on this sheet. They are priced live at the time of booking."
+      },
+      "line_total": {
+        "confidence": "unresolved",
+        "why": "Rate pack note G3: G3. Airfares, scheduled or light aircraft, are not on this sheet. They are priced live at the time of booking."
+      },
+      "review": [
+        "R-006"
+      ]
+    },
+    {
+      "id": "L12",
+      "date": "2028-09-17",
+      "service": "Airport transfer LVI, private vehicle",
+      "quantity": 1,
+      "unit": "per vehicle one way",
+      "unit_rate": {
+        "value": 70.0,
+        "confidence": "contracted",
+        "why": "Rate pack, D2. Livingstone services, Gorge Edge Tours: Airport transfer LVI, Livingstone hotels at 70.00 per vehicle one way.",
+        "source": "Supplier-Tariff-Sheet-DFJ-2028-A.txt - line 65",
+        "quote": "Airport transfer LVI, Livingstone hotels 70.00 per vehicle one way 01 Jan 28 - 31 Dec 28"
+      },
+      "line_total": {
+        "value": 70.0,
+        "confidence": "contracted",
+        "why": "1 charge(s), the rate being for the whole group, at 70.00 per vehicle one way."
+      }
+    },
+    {
+      "id": "L13",
+      "date": "2028-09-17",
+      "service": "Spray Line River Hotel - 1 x River Family Room on a Bed & Breakfast basis",
+      "unit_rate": {
+        "confidence": "unresolved",
+        "why": "No rate for this service appears in the pack. Rate pack note G2: G2. A booked service with no corresponding rate on this sheet must be re-quoted by the supplier before any quotation is sent.",
+        "source": "Supplier-Tariff-Sheet-DFJ-2028-A.txt - line 14",
+        "quote": "G2. A booked service with no corresponding rate on this sheet must be re-quoted by the supplier before any quotation is sent."
+      },
+      "line_total": {
+        "confidence": "unresolved",
+        "why": "No rate for this service appears in the pack. Rate pack note G2: G2. A booked service with no corresponding rate on this sheet must be re-quoted by the supplier before any quotation is sent."
+      },
+      "review": [
+        "R-007"
+      ]
+    },
+    {
+      "id": "L14",
+      "date": "2028-09-18",
+      "service": "Zambezi sunset cruise",
+      "quantity": 4,
+      "unit": "per person",
+      "unit_rate": {
+        "value": 85.0,
+        "confidence": "expired",
+        "why": "Rate pack, D2. Livingstone services, Gorge Edge Tours: Zambezi sunset cruise at 85.00 per person. The stated validity, 2027-01-01 to 2027-12-31, does not cover the service date of 2028-09-18. Pack note G4: G4. Rows marked * carry a 2027 tariff forward because the operator has not published 2028 rates. Reconfirm these with the operator before quoting.",
+        "source": "Supplier-Tariff-Sheet-DFJ-2028-A.txt - line 23",
+        "quote": "Zambezi sunset cruise * 85.00 per person 01 Jan 27 - 31 Dec 27"
+      },
+      "line_total": {
+        "value": 340.0,
+        "confidence": "expired",
+        "why": "4 travellers, at 85.00 per person."
+      },
+      "review": [
+        "R-008"
+      ]
+    },
+    {
+      "id": "L15",
+      "date": "2028-09-18",
+      "service": "Guided tour of the Falls, Zambian side",
+      "quantity": 4,
+      "unit": "per person",
+      "unit_rate": {
+        "value": 65.0,
+        "confidence": "contracted",
+        "why": "Rate pack, D2. Livingstone services, Gorge Edge Tours: Guided tour of the Falls, Zambian side at 65.00 per person.",
+        "source": "Supplier-Tariff-Sheet-DFJ-2028-A.txt - line 38",
+        "quote": "Guided tour of the Falls, Zambian side 65.00 per person 01 Jan 28 - 31 Dec 28"
+      },
+      "line_total": {
+        "value": 260.0,
+        "confidence": "contracted",
+        "why": "4 travellers, at 65.00 per person."
+      }
+    }
+  ],
+  "needs_review": [
+    {
+      "id": "R-005",
+      "severity": "blocking",
+      "lines": [
+        "L08"
+      ],
+      "supplier": "Skylark Air Charters",
+      "field": "unit_rate",
+      "issue": "A current airfare is needed for this booking. Rate pack note G3: G3. Airfares, scheduled or light aircraft, are not on this sheet. They are priced live at the time of booking.",
+      "resolution": "Get a live fare from the airline or consolidator for this sector and the travel date, then re-cost."
+    },
+    {
+      "id": "R-006",
+      "severity": "blocking",
+      "lines": [
+        "L11"
+      ],
+      "field": "unit_rate",
+      "issue": "A current airfare is needed for this booking. Rate pack note G3: G3. Airfares, scheduled or light aircraft, are not on this sheet. They are priced live at the time of booking.",
+      "resolution": "Get a live fare from the airline or consolidator for this sector and the travel date, then re-cost."
+    },
+    {
+      "id": "R-007",
+      "severity": "blocking",
+      "lines": [
+        "L13"
+      ],
+      "supplier": "Spray Line River Hotel",
+      "field": "unit_rate",
+      "issue": "'1 x River Family Room on a Bed & Breakfast basis' has no matching rate in the pack. What the pack does hold for this supplier is: River Room at 290.00 per room per night; Garden Family Room at 355.00 per room per night. The pack's conditions require a service with no rate to be re-quoted before the quotation is issued. Pricing it from a similarly named rate would be a guess, and the difference between the candidates is real money.",
+      "resolution": "Ask the supplier which of these the booking is, or to quote the item for the travel date."
+    },
+    {
+      "id": "R-008",
+      "severity": "blocking",
+      "lines": [
+        "L14"
+      ],
+      "field": "unit_rate",
+      "issue": "The selected rate is valid from 2027-01-01 to 2027-12-31, outside the service date of 2028-09-18. Rate pack note G4: G4. Rows marked * carry a 2027 tariff forward because the operator has not published 2028 rates. Reconfirm these with the operator before quoting.",
+      "resolution": "Ask the operator for the current tariff for the travel date and re-cost. Do not send the figure as it stands."
+    },
+    {
+      "id": "R-001",
+      "severity": "material",
+      "lines": [
+        "L03"
+      ],
+      "supplier": "The Quiver Tree House",
+      "field": "unit_rate",
+      "issue": "The pack was compiled on 2027-11-20 and still shows the older rate, and the email restating it is dated 2028-01-15, after it. The pack's own conditions say correspondence wins, so the email rate is used, but the pack has not been reissued to carry the change and anyone reading it alone would quote the superseded figure.",
+      "resolution": "Confirm with the supplier that the emailed rates stand, and have the rate pack reissued so the two agree.",
+      "exposure": 80.0
+    },
+    {
+      "id": "R-002",
+      "severity": "material",
+      "lines": [
+        "L04"
+      ],
+      "field": "unit_rate",
+      "issue": "The quotation books this as 'Road transfer WDH to Etosha lodges, private vehicle' but the movement actually runs The Quiver Tree House to Salt Pan Ridge Lodge. The selected tariff describes 'Road transfer, WDH airport to Etosha lodges', which does not establish a price for the booked route.",
+      "resolution": "Ask the transfer operator to confirm the price for the booked pickup and destination."
+    },
+    {
+      "id": "R-004",
+      "severity": "material",
+      "lines": [
+        "L06"
+      ],
+      "supplier": "Salt Pan Ridge Lodge",
+      "field": "unit_rate",
+      "issue": "The pack's season bands overlap: one ends and the next begins on the same date, and 2028-09-14 falls on that boundary. The pack does not say which band applies to that night of the stay.",
+      "resolution": "Ask the property which season band applies to the night on the boundary date, and have the pack reissued with bands that do not share an endpoint.",
+      "exposure": 250.0
+    },
+    {
+      "id": "R-003",
+      "severity": "advisory",
+      "lines": [
+        "L05"
+      ],
+      "field": "quantity",
+      "issue": "The quotation books this supplement for a party of 4, below the 5 pax threshold. The source condition is: B2.1 Luggage trailer: 55.00 per vehicle per transfer. Needed when the party is 5 pax and above, or when the luggage will not fit in the vehicle.",
+      "resolution": "Ask the operator whether the documented condition applies to this party and confirm or remove the charge."
+    }
+  ],
+  "totals": {
+    "resolved": 10045.0,
+    "low": 14360.0,
+    "high": 14610.0,
+    "unpriced_lines": 3,
+    "statement": "Not a sendable total. 12 of 15 lines priced, 3 could not be priced at all, and 1 depends on a question nobody has answered yet. The range covers only priced lines and brackets only explicit ambiguities. It excludes unpriced lines and does not predict how reviewed point estimates may change, so it is not a bound on the eventual total."
+  }
+}

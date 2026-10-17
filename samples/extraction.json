@@ -1,0 +1,420 @@
+{
+  "version": 1,
+  "origin": "manual",
+  "documents": {
+    "Operational-Quotation-DFJ-2028-0914.txt": "933aaa51857f6062b0f504b37fd21225223afc81cf344477afd4c4d205c125dd",
+    "Supplier-Tariff-Sheet-DFJ-2028-A.txt": "6a2d21a0a5745b88053fba4ca74dace1287ec922bf1b9d214e9a3011b95d382a",
+    "Supplier-email-Quiver-Tree-House-2028-rates.txt": "60c5e1794d3704fba19e21cba397ce59459837b8502965c7a6b42f9c71da2f06"
+  },
+  "extraction": {
+    "operational_quotation": {
+      "reference": "DFJ-2028-0914",
+      "travel_start": "2028-09-10",
+      "travel_end": "2028-09-19",
+      "travellers": 4,
+      "services": [
+        {
+          "date": "2028-09-10",
+          "category": "meet_and_greet",
+          "location": "Windhoek",
+          "description": "Arrival assistance at WDH",
+          "unit_as_written": "Per person, per movement",
+          "quote": "Meet & Greet: Arrival assistance at WDH Per person, per movement"
+        },
+        {
+          "date": "2028-09-10",
+          "category": "transfer",
+          "location": "Windhoek",
+          "description": "Airport transfer WDH, private vehicle",
+          "unit_as_written": "Per vehicle, one way",
+          "pickup": "WDH",
+          "dropoff": "The Quiver Tree House",
+          "quote": "Transfer: Airport transfer WDH, private vehicle Per vehicle, one way From: WDH To: The Quiver Tree House"
+        },
+        {
+          "date": "2028-09-10",
+          "category": "accommodation",
+          "location": "Windhoek",
+          "supplier": "The Quiver Tree House",
+          "description": "2 x Garden Room on a Bed & Breakfast basis",
+          "basis": "Bed & Breakfast",
+          "count": 2,
+          "check_in": "2028-09-10",
+          "check_out": "2028-09-12",
+          "quote": "Accommodation: The Quiver Tree House 2 x Garden Room on a Bed & Breakfast basis Check-in: Sun 10 Sep 2028 Check-out: Tue 12 Sep 2028"
+        },
+        {
+          "date": "2028-09-12",
+          "category": "transfer",
+          "location": "Etosha",
+          "description": "Road transfer WDH to Etosha lodges, private vehicle",
+          "unit_as_written": "Per vehicle, one way",
+          "pickup": "The Quiver Tree House",
+          "dropoff": "Salt Pan Ridge Lodge",
+          "quote": "Transfer: Road transfer WDH to Etosha lodges, private vehicle Per vehicle, one way From: The Quiver Tree House To: Salt Pan Ridge Lodge"
+        },
+        {
+          "date": "2028-09-12",
+          "category": "supplement",
+          "location": "Etosha",
+          "description": "Luggage trailer per vehicle",
+          "count": 1,
+          "quote": "Included: 1 x Luggage trailer per vehicle"
+        },
+        {
+          "date": "2028-09-12",
+          "category": "accommodation",
+          "location": "Etosha",
+          "supplier": "Salt Pan Ridge Lodge",
+          "description": "2 x Ridge Chalet on a Dinner, Bed & Breakfast basis",
+          "basis": "Dinner, Bed & Breakfast",
+          "count": 2,
+          "check_in": "2028-09-12",
+          "check_out": "2028-09-15",
+          "quote": "Accommodation: Salt Pan Ridge Lodge 2 x Ridge Chalet on a Dinner, Bed & Breakfast basis Check-in: Tue 12 Sep 2028 Check-out: Fri 15 Sep 2028"
+        },
+        {
+          "date": "2028-09-12",
+          "category": "supplement",
+          "location": "Etosha",
+          "description": "Etosha conservation levy per person",
+          "count": 4,
+          "quote": "Included: 4 x Etosha conservation levy per person"
+        },
+        {
+          "date": "2028-09-15",
+          "category": "flight",
+          "location": "Etosha",
+          "supplier": "Skylark Air Charters",
+          "description": "Etosha airstrip to Maun (MUB), light aircraft",
+          "unit_as_written": "Per person",
+          "pickup": "Etosha airstrip",
+          "dropoff": "Maun (MUB)",
+          "quote": "Flight: Etosha airstrip to Maun (MUB) Light aircraft, per person Operator: Skylark Air Charters"
+        },
+        {
+          "date": "2028-09-15",
+          "category": "transfer",
+          "location": "Okavango Delta",
+          "description": "Complimentary boat transfer, Reedbuck airstrip to camp",
+          "pickup": "Reedbuck airstrip",
+          "dropoff": "Reedbuck Island Camp",
+          "quote": "Transfer: Complimentary boat transfer, Reedbuck airstrip to camp From: Reedbuck airstrip To: Reedbuck Island Camp"
+        },
+        {
+          "date": "2028-09-15",
+          "category": "accommodation",
+          "location": "Okavango Delta",
+          "supplier": "Reedbuck Island Camp",
+          "description": "2 x Tented Suite on a Fully Inclusive basis",
+          "basis": "Fully Inclusive",
+          "count": 2,
+          "check_in": "2028-09-15",
+          "check_out": "2028-09-17",
+          "quote": "Accommodation: Reedbuck Island Camp 2 x Tented Suite on a Fully Inclusive basis Check-in: Fri 15 Sep 2028 Check-out: Sun 17 Sep 2028"
+        },
+        {
+          "date": "2028-09-17",
+          "category": "flight",
+          "location": "Okavango Delta",
+          "description": "Maun (MUB) to Livingstone (LVI), scheduled",
+          "unit_as_written": "Per person",
+          "pickup": "Maun (MUB)",
+          "dropoff": "Livingstone (LVI)",
+          "quote": "Flight: Maun (MUB) to Livingstone (LVI) Scheduled, per person"
+        },
+        {
+          "date": "2028-09-17",
+          "category": "transfer",
+          "location": "Livingstone",
+          "description": "Airport transfer LVI, private vehicle",
+          "unit_as_written": "Per vehicle, one way",
+          "pickup": "LVI",
+          "dropoff": "Spray Line River Hotel",
+          "quote": "Transfer: Airport transfer LVI, private vehicle Per vehicle, one way From: LVI To: Spray Line River Hotel"
+        },
+        {
+          "date": "2028-09-17",
+          "category": "accommodation",
+          "location": "Livingstone",
+          "supplier": "Spray Line River Hotel",
+          "description": "1 x River Family Room on a Bed & Breakfast basis",
+          "basis": "Bed & Breakfast",
+          "count": 1,
+          "check_in": "2028-09-17",
+          "check_out": "2028-09-19",
+          "quote": "Accommodation: Spray Line River Hotel 1 x River Family Room on a Bed & Breakfast basis Check-in: Sun 17 Sep 2028 Check-out: Tue 19 Sep 2028"
+        },
+        {
+          "date": "2028-09-18",
+          "category": "activity",
+          "location": "Livingstone",
+          "description": "Zambezi sunset cruise",
+          "unit_as_written": "Per person",
+          "quote": "Activity: Zambezi sunset cruise Per person"
+        },
+        {
+          "date": "2028-09-18",
+          "category": "activity",
+          "location": "Livingstone",
+          "description": "Guided tour of the Falls, Zambian side",
+          "unit_as_written": "Per person",
+          "quote": "Activity: Guided tour of the Falls, Zambian side Per person"
+        }
+      ]
+    },
+    "rate_pack": {
+      "pack_ref": "DFJ-TARIFF-2028-A",
+      "compiled_date": "2027-11-20",
+      "currency": "USD",
+      "rates": [
+        {
+          "section": "A1. The Quiver Tree House, bed and breakfast",
+          "supplier": "The Quiver Tree House",
+          "item": "Garden Room",
+          "amount_text": "185.00",
+          "unit": "per room per night",
+          "quote": "Garden Room 185.00 per room per night 01 Jan 28 - 31 Dec 28",
+          "basis": "Bed and breakfast",
+          "validity_start": "2028-01-01",
+          "validity_end": "2028-12-31"
+        },
+        {
+          "section": "A1. The Quiver Tree House, bed and breakfast",
+          "supplier": "The Quiver Tree House",
+          "item": "Courtyard Suite",
+          "amount_text": "240.00",
+          "unit": "per room per night",
+          "quote": "Courtyard Suite 240.00 per room per night 01 Jan 28 - 31 Dec 28",
+          "basis": "Bed and breakfast",
+          "validity_start": "2028-01-01",
+          "validity_end": "2028-12-31"
+        },
+        {
+          "section": "A2. Arrivals and airport transfers, Windhoek",
+          "supplier": null,
+          "item": "Arrival assistance, Hosea Kutako Airport (WDH)",
+          "amount_text": "30.00",
+          "unit": "per person per movement",
+          "quote": "Arrival assistance, Hosea Kutako Airport (WDH) 30.00 per person per movement 01 Jan 28 - 31 Dec 28",
+          "validity_start": "2028-01-01",
+          "validity_end": "2028-12-31"
+        },
+        {
+          "section": "A2. Arrivals and airport transfers, Windhoek",
+          "supplier": null,
+          "item": "Airport transfer WDH, Windhoek city hotels",
+          "amount_text": "95.00",
+          "unit": "per vehicle one way",
+          "quote": "Airport transfer WDH, Windhoek city hotels 95.00 per vehicle one way 01 Jan 28 - 31 Dec 28",
+          "validity_start": "2028-01-01",
+          "validity_end": "2028-12-31"
+        },
+        {
+          "section": "B1. Salt Pan Ridge Lodge, dinner, bed and breakfast",
+          "supplier": "Salt Pan Ridge Lodge",
+          "item": "Ridge Chalet",
+          "amount_text": "410.00",
+          "unit": "per chalet per night",
+          "quote": "Ridge Chalet 410.00 535.00 per chalet per night",
+          "basis": "Dinner, bed and breakfast",
+          "season": "Mid season",
+          "validity_start": "2028-05-01",
+          "validity_end": "2028-09-14"
+        },
+        {
+          "section": "B1. Salt Pan Ridge Lodge, dinner, bed and breakfast",
+          "supplier": "Salt Pan Ridge Lodge",
+          "item": "Ridge Chalet",
+          "amount_text": "535.00",
+          "unit": "per chalet per night",
+          "quote": "Ridge Chalet 410.00 535.00 per chalet per night",
+          "basis": "Dinner, bed and breakfast",
+          "season": "Peak season",
+          "validity_start": "2028-09-14",
+          "validity_end": "2028-10-31"
+        },
+        {
+          "section": "B1. Salt Pan Ridge Lodge, dinner, bed and breakfast",
+          "supplier": "Salt Pan Ridge Lodge",
+          "item": "Waterhole Chalet",
+          "amount_text": "465.00",
+          "unit": "per chalet per night",
+          "quote": "Waterhole Chalet 465.00 610.00 per chalet per night",
+          "basis": "Dinner, bed and breakfast",
+          "season": "Mid season",
+          "validity_start": "2028-05-01",
+          "validity_end": "2028-09-14"
+        },
+        {
+          "section": "B1. Salt Pan Ridge Lodge, dinner, bed and breakfast",
+          "supplier": "Salt Pan Ridge Lodge",
+          "item": "Waterhole Chalet",
+          "amount_text": "610.00",
+          "unit": "per chalet per night",
+          "quote": "Waterhole Chalet 465.00 610.00 per chalet per night",
+          "basis": "Dinner, bed and breakfast",
+          "season": "Peak season",
+          "validity_start": "2028-09-14",
+          "validity_end": "2028-10-31"
+        },
+        {
+          "section": "B1. Salt Pan Ridge Lodge, dinner, bed and breakfast",
+          "supplier": "Salt Pan Ridge Lodge",
+          "item": "Etosha conservation levy",
+          "amount_text": "25.00",
+          "unit": "per person per night",
+          "quote": "Etosha conservation levy: 25.00 per person per night, compulsory for every guest and settled with the lodge account.",
+          "notes": "compulsory for every guest and settled with the lodge account"
+        },
+        {
+          "section": "B2. Road transfers, Kalahari Road Transfers",
+          "supplier": "Kalahari Road Transfers",
+          "item": "Road transfer, WDH airport to Etosha lodges",
+          "amount_text": "640.00",
+          "unit": "per vehicle one way",
+          "quote": "Road transfer, WDH airport to Etosha lodges 640.00 per vehicle one way 01 Jan 28 - 31 Dec 28",
+          "validity_start": "2028-01-01",
+          "validity_end": "2028-12-31"
+        },
+        {
+          "section": "C1. Reedbuck Island Camp, fully inclusive",
+          "supplier": "Reedbuck Island Camp",
+          "item": "Tented Suite",
+          "amount_text": "1,150.00",
+          "unit": "per person sharing per night",
+          "quote": "Tented Suite 1,150.00 per person sharing per night 01 Jan 28 - 31 Dec 28",
+          "basis": "Fully inclusive",
+          "validity_start": "2028-01-01",
+          "validity_end": "2028-12-31"
+        },
+        {
+          "section": "C1. Reedbuck Island Camp, fully inclusive",
+          "supplier": "Reedbuck Island Camp",
+          "item": "Family Tent",
+          "amount_text": "1,020.00",
+          "unit": "per person sharing per night",
+          "quote": "Family Tent 1,020.00 per person sharing per night 01 Jan 28 - 31 Dec 28",
+          "basis": "Fully inclusive",
+          "validity_start": "2028-01-01",
+          "validity_end": "2028-12-31"
+        },
+        {
+          "section": "D1. Spray Line River Hotel, bed and breakfast",
+          "supplier": "Spray Line River Hotel",
+          "item": "River Room",
+          "amount_text": "290.00",
+          "unit": "per room per night",
+          "quote": "River Room 290.00 per room per night 01 Jan 28 - 31 Dec 28",
+          "basis": "Bed and breakfast",
+          "validity_start": "2028-01-01",
+          "validity_end": "2028-12-31"
+        },
+        {
+          "section": "D1. Spray Line River Hotel, bed and breakfast",
+          "supplier": "Spray Line River Hotel",
+          "item": "Garden Family Room",
+          "amount_text": "355.00",
+          "unit": "per room per night",
+          "quote": "Garden Family Room 355.00 per room per night 01 Jan 28 - 31 Dec 28",
+          "basis": "Bed and breakfast",
+          "validity_start": "2028-01-01",
+          "validity_end": "2028-12-31"
+        },
+        {
+          "section": "D2. Livingstone services, Gorge Edge Tours",
+          "supplier": "Gorge Edge Tours",
+          "item": "Airport transfer LVI, Livingstone hotels",
+          "amount_text": "70.00",
+          "unit": "per vehicle one way",
+          "quote": "Airport transfer LVI, Livingstone hotels 70.00 per vehicle one way 01 Jan 28 - 31 Dec 28",
+          "validity_start": "2028-01-01",
+          "validity_end": "2028-12-31"
+        },
+        {
+          "section": "D2. Livingstone services, Gorge Edge Tours",
+          "supplier": "Gorge Edge Tours",
+          "item": "Guided tour of the Falls, Zambian side",
+          "amount_text": "65.00",
+          "unit": "per person",
+          "quote": "Guided tour of the Falls, Zambian side 65.00 per person 01 Jan 28 - 31 Dec 28",
+          "validity_start": "2028-01-01",
+          "validity_end": "2028-12-31"
+        },
+        {
+          "section": "D2. Livingstone services, Gorge Edge Tours",
+          "supplier": "Gorge Edge Tours",
+          "item": "Zambezi sunset cruise",
+          "amount_text": "85.00",
+          "unit": "per person",
+          "quote": "Zambezi sunset cruise * 85.00 per person 01 Jan 27 - 31 Dec 27",
+          "validity_start": "2027-01-01",
+          "validity_end": "2027-12-31",
+          "notes": "* 2027 tariff carried forward (G4)"
+        }
+      ],
+      "notes": [
+        {
+          "ref": "G1",
+          "text": "G1. Where a supplier's written correspondence states a different rate from this sheet, the correspondence takes precedence until the sheet is reissued.",
+          "applies_to": "every rate on the sheet"
+        },
+        {
+          "ref": "G2",
+          "text": "G2. A booked service with no corresponding rate on this sheet must be re-quoted by the supplier before any quotation is sent.",
+          "applies_to": "services without a rate"
+        },
+        {
+          "ref": "G3",
+          "text": "G3. Airfares, scheduled or light aircraft, are not on this sheet. They are priced live at the time of booking.",
+          "applies_to": "flights"
+        },
+        {
+          "ref": "G4",
+          "text": "G4. Rows marked * carry a 2027 tariff forward because the operator has not published 2028 rates. Reconfirm these with the operator before quoting.",
+          "applies_to": "rows marked *"
+        },
+        {
+          "ref": "B2.1",
+          "text": "B2.1 Luggage trailer: 55.00 per vehicle per transfer. Needed when the party is 5 pax and above, or when the luggage will not fit in the vehicle.",
+          "applies_to": "road transfers",
+          "amount_text": "55.00",
+          "unit": "per vehicle"
+        },
+        {
+          "ref": "C1.1",
+          "text": "C1.1 The boat transfer between Reedbuck airstrip and the camp is complimentary for guests who stay two nights or more.",
+          "applies_to": "Reedbuck airstrip boat transfer"
+        }
+      ]
+    },
+    "correspondence": [
+      {
+        "sender": "Front Office <frontoffice@quivertreehouse.example>",
+        "supplier": "The Quiver Tree House",
+        "sent_date": "2028-01-15",
+        "subject": "New room rates from 1 March 2028",
+        "claims_supersedes": true,
+        "effective_scope": "all arrivals from 1 March 2028",
+        "overrides": [
+          {
+            "supplier": "The Quiver Tree House",
+            "item": "Garden Room",
+            "basis": "Bed and breakfast",
+            "amount_text": "205.00",
+            "unit": "per room per night",
+            "quote": "Garden Room, bed and breakfast USD 205.00 per room per night"
+          },
+          {
+            "supplier": "The Quiver Tree House",
+            "item": "Courtyard Suite",
+            "basis": "Bed and breakfast",
+            "amount_text": "265.00",
+            "unit": "per room per night",
+            "quote": "Courtyard Suite, bed and breakfast USD 265.00 per room per night"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+DUNEFIELD JOURNEYS
+Destination management, Windhoek, Namibia
+reservations@dunefield.example
+
+QUOTATION
+Fictional example for the Quotation Costing Engine. Every name, date and booking is invented.
+
+Prepared for:   Marlow & Finch Travel
+Client:         Lindqvist party, 4 adults
+Reference:      DFJ-2028-0914
+Travel:         10 Sep 2028 to 19 Sep 2028
+Issued:         22 Jan 2028
+
+Services are listed as booked. This document carries no prices.
+
+
+WINDHOEK
+
+Sun 10 Sep 2028
+  Meet & Greet: Arrival assistance at WDH
+  Per person, per movement
+
+Sun 10 Sep 2028
+  Transfer: Airport transfer WDH, private vehicle
+  Per vehicle, one way
+  From: WDH   To: The Quiver Tree House
+
+Sun 10 Sep 2028
+  Accommodation: The Quiver Tree House
+  2 x Garden Room on a Bed & Breakfast basis
+  Check-in: Sun 10 Sep 2028   Check-out: Tue 12 Sep 2028
+
+
+ETOSHA
+
+Tue 12 Sep 2028
+  Transfer: Road transfer WDH to Etosha lodges, private vehicle
+  Per vehicle, one way
+  From: The Quiver Tree House   To: Salt Pan Ridge Lodge
+  Included: 1 x Luggage trailer per vehicle
+
+Tue 12 Sep 2028
+  Accommodation: Salt Pan Ridge Lodge
+  2 x Ridge Chalet on a Dinner, Bed & Breakfast basis
+  Check-in: Tue 12 Sep 2028   Check-out: Fri 15 Sep 2028
+  Included: 4 x Etosha conservation levy per person
+
+Fri 15 Sep 2028
+  Flight: Etosha airstrip to Maun (MUB)
+  Light aircraft, per person
+  Operator: Skylark Air Charters
+
+
+OKAVANGO DELTA
+
+Fri 15 Sep 2028
+  Transfer: Complimentary boat transfer, Reedbuck airstrip to camp
+  From: Reedbuck airstrip   To: Reedbuck Island Camp
+
+Fri 15 Sep 2028
+  Accommodation: Reedbuck Island Camp
+  2 x Tented Suite on a Fully Inclusive basis
+  Check-in: Fri 15 Sep 2028   Check-out: Sun 17 Sep 2028
+
+Sun 17 Sep 2028
+  Flight: Maun (MUB) to Livingstone (LVI)
+  Scheduled, per person
+
+
+LIVINGSTONE
+
+Sun 17 Sep 2028
+  Transfer: Airport transfer LVI, private vehicle
+  Per vehicle, one way
+  From: LVI   To: Spray Line River Hotel
+
+Sun 17 Sep 2028
+  Accommodation: Spray Line River Hotel
+  1 x River Family Room on a Bed & Breakfast basis
+  Check-in: Sun 17 Sep 2028   Check-out: Tue 19 Sep 2028
+
+Mon 18 Sep 2028
+  Activity: Zambezi sunset cruise
+  Per person
+
+Mon 18 Sep 2028
+  Activity: Guided tour of the Falls, Zambian side
+  Per person
+
+
+NOT INCLUDED
+  International flights, visas, travel insurance, gratuities and personal spending.
