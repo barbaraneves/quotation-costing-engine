@@ -82,22 +82,22 @@ flowchart TB
     V --> N
     V --> T
 
-    classDef input fill:#fdfcf9,stroke:#8c867a,color:#1b1a17
-    classDef det fill:#f3ede2,stroke:#d7cfbe,color:#1b1a17
-    classDef llm fill:#b14d2e,stroke:#8f3c20,color:#fdfcf9
-    classDef review fill:#f7ecea,stroke:#9c2f2f,color:#6f2020
-    classDef output fill:#eef3ed,stroke:#647762,color:#1b1a17
+    classDef input fill:#ffffff,stroke:#68706b,color:#252b28
+    classDef det fill:#eef1ef,stroke:#7c8c84,color:#252b28
+    classDef llm fill:#3a4842,stroke:#252b28,color:#ffffff
+    classDef review fill:#f6f1f0,stroke:#bd8d87,color:#8d6662
+    classDef output fill:#ffffff,stroke:#4f6158,color:#252b28
 
-    style INPUTS fill:#fdfcf9,stroke:#d7cfbe,color:#1b1a17
-    style READ fill:#fdfcf9,stroke:#b5836e,color:#8f3c20
-    style DECIDE fill:#fdfcf9,stroke:#d7cfbe,color:#1b1a17
-    style OUTS fill:#fdfcf9,stroke:#647762,color:#1b1a17
+    style INPUTS fill:#ffffff,stroke:#e6d6d3,color:#434a46
+    style READ fill:#ffffff,stroke:#3a4842,color:#3a4842
+    style DECIDE fill:#ffffff,stroke:#e6d6d3,color:#434a46
+    style OUTS fill:#ffffff,stroke:#4f6158,color:#4f6158
 ```
 
 *The same diagram as an image, for viewers that do not render Mermaid:*
 [`docs/pipeline.png`](docs/pipeline.png)
 
-**Terracotta is where the model may read language. Sand is deterministic. Rose means
+**Forest green is where the model may read language. Gray-green is deterministic. Rose means
 the system refuses to collapse uncertainty into one value.** The boundary is deliberate:
 
 - Classification uses ordinary document signals first and asks the model only when they are
